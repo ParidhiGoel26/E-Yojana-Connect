@@ -6,6 +6,7 @@ const dbConfig = {
   password: process.env.DB_PASSWORD || 'root',
   database: process.env.DB_NAME || 'eyojanaconnect',
   charset: 'utf8mb4',
+  ...(process.env.DB_SSL === 'true' ? { ssl: { rejectUnauthorized: false } } : {}),
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,

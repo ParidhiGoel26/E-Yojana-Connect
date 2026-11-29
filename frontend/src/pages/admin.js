@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import '../css/admin.css';
 import Header from '../components/Header';
 
-const API = 'http://localhost:5000';
+import { API_BASE } from '../config';
+const API = API_BASE;
 const TOKEN_KEY = 'yojana_admin_token';
 const NO_LIMIT = 100000000;
 

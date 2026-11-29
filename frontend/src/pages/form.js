@@ -4,6 +4,7 @@ import '../css/form.css';
 import { FaArrowRight, FaArrowLeft } from 'react-icons/fa6';
 import Header from '../components/Header';
 import { useLang } from '../i18n/LanguageContext';
+import { API_BASE } from '../config';
 
 const labelStyle = { marginRight: '20px', fontSize: '25px', marginTop: '20px' };
 const optionStyle = { marginRight: '20px', fontSize: '20px', marginTop: '10px' };
@@ -57,7 +58,7 @@ const Form = () => {
         }
         setErrorKey('');
         try {
-            const response = await fetch('http://localhost:5000/find-schemes', {
+            const response = await fetch(`${API_BASE}/find-schemes`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData),

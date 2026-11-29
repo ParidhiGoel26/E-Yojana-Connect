@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import '../css/copilot.css';
 import { useLang } from '../i18n/LanguageContext';
 
-const API = 'http://localhost:5000/chat';
+import { API_BASE } from '../config';
+const API = `/chat`;
 const SUGGESTION_KEYS = ['copilot.s1', 'copilot.s2', 'copilot.s3'];
 
 // Turn plain URLs in a reply into clickable links.
