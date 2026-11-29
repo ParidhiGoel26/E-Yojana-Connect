@@ -8,10 +8,10 @@
     padding: 100px 0;
 }
 .inner-section{
-    width: 52%;
-    float: right;
+    width: 90%; max-width: 900px;
+    
     background-color: #DAF9DA;
-    padding: 100px;
+    padding: 50px;
     box-shadow: 13px 12px 8px rgba(0,0,0,0.3);
     border-radius: 30px;
 }

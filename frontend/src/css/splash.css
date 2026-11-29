@@ -1,0 +1,103 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #16263d 0%, #0b1220 70%);
+  opacity: 1;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  cursor: pointer;
+  overflow: hidden;
+}
+.splash--fade {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+.splash__glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(242, 140, 40, 0.25), rgba(255, 255, 255, 0.08), rgba(47, 191, 58, 0.25), rgba(242, 140, 40, 0.25));
+  filter: blur(70px);
+  animation: splash-spin 6s linear infinite;
+}
+.splash__content {
+  position: relative;
+  text-align: center;
+  padding: 0 20px;
+}
+.splash__flag {
+  width: 96px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: splash-pop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.splash__name {
+  margin: 22px 0 10px;
+  font-size: 58px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.splash__name span {
+  display: inline-block;
+  opacity: 0;
+  animation: splash-rise 0.7s ease forwards;
+}
+.splash__name span:nth-child(1) { animation-delay: 0.35s; }
+.splash__name span:nth-child(2) { animation-delay: 0.55s; }
+.splash__name span:nth-child(3) { animation-delay: 0.75s; }
+.splash__mid { color: #fff; }
+.splash__tag {
+  color: #9aa5b4;
+  font-size: 18px;
+  margin: 0 0 28px;
+  opacity: 0;
+  animation: splash-rise 0.7s ease 1.05s forwards;
+}
+.splash__bar {
+  width: 220px;
+  height: 4px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.splash__bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #f28c28, #fff, #2fbf3a);
+  animation: splash-load 2.4s ease forwards;
+}
+
+@keyframes splash-pop {
+  from { opacity: 0; transform: scale(0.4) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes splash-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes splash-load {
+  to { width: 100%; }
+}
+@keyframes splash-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+  .splash__name { font-size: 38px; }
+  .splash__tag { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash__glow { animation: none; }
+}

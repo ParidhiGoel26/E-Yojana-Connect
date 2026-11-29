@@ -1,0 +1,243 @@
+:root {
+  --navy: #7cc0ff;
+  --navy-dark: #0a1626;
+  --saffron: #f28c28;
+  --green: #2fbf3a;
+  --green-dark: #1c8f26;
+  --bg: #0f1722;
+  --surface: #1a2332;
+  --hover: #243146;
+  color-scheme: dark;
+  --text: #e5e7eb;
+  --muted: #9aa5b4;
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--saffron) 33%, #e5e7eb 33% 66%, var(--green) 66%) 1;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+.site-header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.site-brand__flag {
+  height: 40px;
+  width: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+.site-brand__name {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.b-orange { color: var(--saffron); }
+.b-navy { color: var(--navy); }
+.b-green { color: var(--green); }
+
+.site-header__logos {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.site-header__logos img {
+  height: 42px;
+  width: auto;
+  max-width: 90px;
+  object-fit: contain;
+}
+.site-nav {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+.site-nav__link {
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.site-nav__link:hover {
+  background: var(--hover);
+  color: var(--navy);
+}
+.site-nav__link.active {
+  background: var(--navy);
+  color: #0b1220;
+}
+.site-nav__toggle {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: 0;
+  padding: 8px;
+  cursor: pointer;
+}
+.site-nav__toggle span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  margin: 4px 0;
+  background: var(--navy);
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .site-header__logos { display: none; }
+  .site-nav__toggle { display: block; }
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--surface);
+    padding: 10px 20px 16px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  }
+  .site-nav.is-open { display: flex; }
+  .site-brand__name { font-size: 22px; }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--navy-dark);
+  color: #cbd5e1;
+  margin-top: 60px;
+  padding: 40px 20px 16px;
+}
+.site-footer__grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+.site-footer h4 {
+  color: #fff;
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+.site-footer p {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.site-footer a {
+  display: block;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.site-footer a:hover { color: var(--saffron); }
+.site-footer__social {
+  display: flex;
+  gap: 14px;
+  font-size: 22px;
+  margin-top: 14px;
+}
+.site-footer__social svg { cursor: pointer; transition: color 0.2s; }
+.site-footer__social svg:hover { color: var(--saffron); }
+.site-footer__copy {
+  max-width: 1200px;
+  margin: 30px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ---------- Shared buttons ---------- */
+.btn-primary-gov {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 34px;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(19, 136, 8, 0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-primary-gov:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(19, 136, 8, 0.35);
+}
+
+/* ---------- Dark theme overrides for older page styles ---------- */
+.about { background: linear-gradient(to bottom, #3a2410, #0f1722, #0d2e12) !important; }
+.inner-section { background-color: var(--surface) !important; box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important; }
+.inner-section h1, .text { color: var(--text) !important; }
+#heading { color: var(--saffron) !important; }
+.accordion { background: #1f3a2a !important; }
+.accordion__question p { color: var(--text); }
+.accordion__answer p { background: #0e2a1b !important; }
+#contact, #contact section, #contact .details, #contact .form-details, #contact form { background: transparent !important; color: var(--text); }
+#contact h2, #contact h3, #contact span, #contact p, #contact li { color: var(--text) !important; }
+#contact input, #contact textarea { background: var(--surface); color: var(--text); border: 1px solid #334155; }
+.carousel-control-prev-icon, .carousel-control-next-icon { filter: drop-shadow(0 0 3px #000); }
+.lang-switch {
+  margin-left: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--saffron);
+  background: transparent;
+  color: var(--saffron);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.lang-switch:hover { background: var(--saffron); color: #0b1220; }
+@media (max-width: 900px) { .lang-switch { margin: 8px 0 0; align-self: flex-start; } }
+
+/* ---------- Admin link (top-right corner) ---------- */
+.site-topbar {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4px 20px 0;
+}
+.site-topbar__admin {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 3px 12px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.site-topbar__admin:hover { color: var(--saffron); border-color: var(--saffron); background: rgba(242,140,40,0.08); }

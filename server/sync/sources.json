@@ -1,0 +1,9 @@
+{
+  "rssFeeds": [
+    "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"
+  ],
+  "pageUrls": [],
+  "allowedDomainSuffixes": [".gov.in", ".nic.in"],
+  "keywords": ["scheme", "yojana", "scholarship", "pension", "subsidy", "mission", "abhiyan", "benefit", "launch", "योजना", "छात्रवृत्ति", "पेंशन", "अभियान", "मिशन", "सब्सिडी", "लाभ", "शुभारंभ", "शुरू"],
+  "maxItemsPerRun": 15
+}

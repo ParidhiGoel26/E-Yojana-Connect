@@ -1,257 +1,145 @@
-import React from 'react';
-import { useState } from 'react';
-import {useNavigate} from 'react-router-dom';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import '../css/form.css';
-import { Link } from 'react-router-dom';
-import { FaArrowRight } from "react-icons/fa6";
-import { FaArrowLeft } from "react-icons/fa6";
+import { FaArrowRight, FaArrowLeft } from 'react-icons/fa6';
+import Header from '../components/Header';
+import { useLang } from '../i18n/LanguageContext';
+
+const labelStyle = { marginRight: '20px', fontSize: '25px', marginTop: '20px' };
+const optionStyle = { marginRight: '20px', fontSize: '20px', marginTop: '10px' };
 
 const Form = () => {
-
     const navigate = useNavigate();
+    const { t } = useLang();
     const [step, setStep] = useState(1);
     const [formData, setFormData] = useState({
         age: '',
         income: '',
-        caste: '',
+        caste: 'general',
         gender: '',
-        isMinority: '',
-        isPhysicallyChallenged: '',
+        isMinority: 'no',
+        isPhysicallyChallenged: 'no',
     });
-
-    const [errorMessage, setErrorMessage] = useState('');
+    const [errorKey, setErrorKey] = useState('');
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
-        setFormData({
-            ...formData,
-            [name]: value,
-        });
+        setFormData({ ...formData, [name]: value });
     };
-    
 
     const handlePrevStep = () => {
         if (step > 1) {
             setStep(step - 1);
-            setErrorMessage('');
+            setErrorKey('');
         }
     };
 
     const handleNextStep = () => {
-        if (step < 6) {
-            setStep(step + 1);
-        } else {
-            console.log('Form Data:', formData);
+        setErrorKey('');
+        if (step < 6) setStep(step + 1);
+    };
+
+    const handleFindSchemes = async () => {
+        if (!/^\d+$/.test(String(formData.age).trim())) {
+            setStep(1);
+            setErrorKey('form.errAge');
+            return;
+        }
+        if (!/^\d+$/.test(String(formData.income).trim().replace(/,/g, ''))) {
+            setStep(2);
+            setErrorKey('form.errIncome');
+            return;
+        }
+        if (!formData.gender) {
+            setStep(4);
+            setErrorKey('form.errGender');
+            return;
+        }
+        setErrorKey('');
+        try {
+            const response = await fetch('http://localhost:5000/find-schemes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData),
+            });
+            if (!response.ok) throw new Error('Network response was not ok');
+            const result = await response.json();
+            if (result) navigate('/result', { state: { result } });
+        } catch (error) {
+            console.error('Error fetching data:', error);
         }
     };
 
-    // const handleFindSchemes = async () => {
-    //     try {
-    //       const response = await fetch('http://localhost:5000/find-schemes', {
-    //         method: 'POST',
-    //         headers: {
-    //           'Content-Type': 'application/json',
-    //         },
-    //         body: JSON.stringify(formData),
-    //       });
-      
-    //       if (!response.ok) {
-    //         throw new Error('Network response was not ok');
-    //       }
-      
-    //       const result = await response.json();
-    //       console.log('Schemes:', result);
-    //       console.log('Before navigate');
-    //       navigate('/result', { state: { result } });
-    //       console.log('After navigate');
-    //     } catch (error) {
-    //       console.error('Error fetching data:', error);
-    //       // Handle errors (e.g., display an error message to the user)
-    //     }
-    //   };
+    const radio = (name, value, label) => (
+        <label style={optionStyle}>
+            <input
+                style={{ marginRight: '2px' }}
+                type="radio"
+                name={name}
+                value={value}
+                checked={formData[name] === value}
+                onChange={handleInputChange}
+            />
+            {label}
+        </label>
+    );
 
-
-    const handleFindSchemes = async () => {
-        try {
-          console.log('Before fetch'); // Check if this is logged
-      
-          const response = await fetch('http://localhost:5000/find-schemes', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(formData),
-          });
-      
-          console.log('After fetch'); // Check if this is logged
-      
-          if (!response.ok) {
-            throw new Error('Network response was not ok');
-          }
-      
-          const result = await response.json();
-          console.log('Schemes:', result);
-      
-          // Check if result is set before navigating
-          if (result) {
-            console.log('Result set, navigating to /result');
-            // Navigate to /result with result data
-            navigate('/result', { state: { result } });
-          } else {
-            console.error('Result is undefined or null');
-          }
-        } catch (error) {
-          console.error('Error fetching data:', error);
-          // Handle errors (e.g., display an error message to the user)
-        }
-      };
-      
     const renderForm = () => {
         switch (step) {
             case 1:
                 return (
                     <div>
-                        <label style={{'marginRight':'20px', fontSize:'25px', marginTop:'20px'}}>Age:</label>
-                        <input
-                            type="text"
-                            name="age"
-                            value={formData.age}
-                            onChange={handleInputChange}
-                            required
-                        />
+                        <label style={labelStyle}>{t('form.age')}</label>
+                        <input type="text" inputMode="numeric" name="age" value={formData.age} onChange={handleInputChange} required />
                     </div>
                 );
             case 2:
                 return (
                     <div>
-                        <label style={{'marginRight':'20px', fontSize:'25px', marginTop:'20px'}}>Income:</label>
-                        <input
-                            type="text"
-                            name="income"
-                            value={formData.income}
-                            onChange={handleInputChange}
-                            required
-                        />
+                        <label style={labelStyle}>{t('form.income')}</label>
+                        <input type="text" inputMode="numeric" name="income" value={formData.income} onChange={handleInputChange} required />
                     </div>
                 );
-                case 3:
-            return (
-                <div>
-                    <label style={{'marginRight':'20px', fontSize:'25px', marginTop:'20px'}}>Caste:</label>
-                    <select
-                       style={{width:'200px',fontSize:'25px'}}
-                        name="caste"
-                        value={formData.caste}
-                        onChange={handleInputChange}
-                    >
-                        <option value='none'>None</option>
-                        <option value="sc">SC</option>
-                        <option value="st">ST</option>
-                        <option value="general">General</option>
-                        <option value="obc">OBC</option>
-                    </select>
-                </div>
-            );
+            case 3:
+                return (
+                    <div>
+                        <label style={labelStyle}>{t('form.caste')}</label>
+                        <select style={{ width: '200px', fontSize: '25px' }} name="caste" value={formData.caste} onChange={handleInputChange}>
+                            <option value="general">{t('form.general')}</option>
+                            <option value="sc">SC</option>
+                            <option value="st">ST</option>
+                            <option value="obc">OBC</option>
+                        </select>
+                    </div>
+                );
             case 4:
                 return (
                     <div>
-                        <label style={{'marginRight':'20px', fontSize:'25px', marginTop:'20px'}}>Gender:</label>
+                        <label style={labelStyle}>{t('form.gender')}</label>
                         <div>
-                            <label style={{'marginRight':'20px', fontSize:'20px',marginTop:'10px'}}>
-                                <input
-                                   style={{marginRight:'2px'}}
-                                    type="radio"
-                                    name="gender"
-                                    value="male"
-                                    checked={formData.gender === 'male'}
-                                    onChange={handleInputChange}
-                                />
-                                Male
-                            </label >
-                            <label style={{'marginRight':'20px', fontSize:'20px',marginTop:'10px'}}>
-                                <input
-                                   style={{marginRight:'2px'}}
-                                    type="radio"
-                                    name="gender"
-                                    value="female"
-                                    checked={formData.gender === 'female'}
-                                    onChange={handleInputChange}
-                                />
-                                Female
-                            </label>
-                            <label style={{'marginRight':'20px', fontSize:'20px',marginTop:'10px'}}>
-                                <input
-                                    style={{marginRight:'2px'}}
-                                    type="radio"
-                                    name="gender"
-                                    value="other"
-                                    checked={formData.gender === 'other'}
-                                    onChange={handleInputChange}
-                                />
-                                Other
-                            </label>
+                            {radio('gender', 'male', t('form.male'))}
+                            {radio('gender', 'female', t('form.female'))}
+                            {radio('gender', 'other', t('form.other'))}
                         </div>
                     </div>
                 );
-    
             case 5:
                 return (
                     <div>
-                        <label style={{'marginRight':'20px', fontSize:'25px', marginTop:'20px'}}>Belongs to Minority:</label>
+                        <label style={labelStyle}>{t('form.minority')}</label>
                         <div>
-                            <label style={{'marginRight':'20px', fontSize:'20px',marginTop:'10px'}}>
-                                <input
-                                    style={{marginRight:'2px'}}
-                                    type="radio"
-                                    name="isMinority"
-                                    value="yes"
-                                    checked={formData.isMinority === 'yes'}
-                                    onChange={handleInputChange}
-                                />
-                                Yes
-                            </label>
-                            <label style={{'marginRight':'20px', fontSize:'20px',marginTop:'10px'}}>
-                                <input
-                                    style={{marginRight:'2px'}}
-                                    type="radio"
-                                    name="isMinority"
-                                    value="no"
-                                    checked={formData.isMinority === 'no'}
-                                    onChange={handleInputChange}
-                                />
-                                No
-                            </label>
+                            {radio('isMinority', 'yes', t('form.yes'))}
+                            {radio('isMinority', 'no', t('form.no'))}
                         </div>
                     </div>
                 );
-    
             case 6:
                 return (
                     <div>
-                        <label style={{'marginRight':'20px', fontSize:'25px', marginTop:'20px'}}>Physically Challenged:</label>
+                        <label style={labelStyle}>{t('form.disabled')}</label>
                         <div>
-                            <label style={{'marginRight':'20px', fontSize:'20px',marginTop:'10px'}}>
-                                <input
-                                    style={{marginRight:'2px'}}
-                                    type="radio"
-                                    name="isPhysicallyChallenged"
-                                    value="yes"
-                                    checked={formData.isPhysicallyChallenged === 'yes'}
-                                    onChange={handleInputChange}
-                                />
-                                Yes
-                            </label>
-                            <label style={{'marginRight':'20px', fontSize:'20px',marginTop:'10px'}}>
-                                <input
-                                    style={{marginRight:'2px'}}
-                                    type="radio"
-                                    name="isPhysicallyChallenged"
-                                    value="no"
-                                    checked={formData.isPhysicallyChallenged === 'no'}
-                                    onChange={handleInputChange}
-                                />
-                                No
-                            </label>
+                            {radio('isPhysicallyChallenged', 'yes', t('form.yes'))}
+                            {radio('isPhysicallyChallenged', 'no', t('form.no'))}
                         </div>
                     </div>
                 );
@@ -262,44 +150,23 @@ const Form = () => {
 
     return (
         <div>
-            <header>
-                <img id='logo1' src="https://i.postimg.cc/rFqtdScz/1200px-Flag-of-India-svg.png" alt="" />
-                <p>
-                    <span id='title1'>e-</span>
-                    <span id='title2'>Yojana</span>
-                    <span id='title3'>Connect</span>
-                </p>
-                <img id='logo2' src="https://i.postimg.cc/P53f5DrG/1200px-Government-of-India-logo-svg.png" alt="" />
-                <img id='logo3' src="https://i.postimg.cc/250Wmyg3/image.jpg" alt="" />
-                <nav>
-                    <ul>
-                        <li>
-                            <Link to="/">Home</Link>
-                        </li>
-                        <li>
-                            <Link to="/about">About</Link>
-                        </li>
-                        <li>
-                            <Link to="/contact">Contact Us</Link>
-                        </li>
-                        <li>
-                            <Link to="/faq">FAQs</Link>
-                        </li>
-                    </ul>
-                </nav>
-            </header>
-            <div id='formdiv'>
-                <h3 id="heading3">Please fill the details!!</h3>
-                <div id='container'>
-                    <h2 style={{ marginBottom: '30px' }}>Step {step}</h2>
+            <Header />
+            <div id="formdiv">
+                <h3 id="heading3">{t('form.heading')}</h3>
+                <div id="container">
+                    <div className="progress-track">
+                        <div className="progress-fill" style={{ width: `${(step / 6) * 100}%` }}></div>
+                    </div>
+                    <h2 style={{ marginBottom: '30px' }}>{t('form.step', { step })}</h2>
                     {renderForm()}
-                    {step > 1 && <button id='prev' onClick={handlePrevStep}><FaArrowLeft /></button>}
-                    {step < 6 && <button id='next' onClick={handleNextStep} ><FaArrowRight /></button>}
+                    {step > 1 && <button id="prev" onClick={handlePrevStep}><FaArrowLeft /></button>}
+                    {step < 6 && <button id="next" onClick={handleNextStep}><FaArrowRight /></button>}
                 </div>
-                <button id='find' onClick={() => handleFindSchemes()}>Find Schemes</button>
+                {errorKey && <p style={{ color: '#f87171', marginTop: '16px' }}>{t(errorKey)}</p>}
+                <button id="find" onClick={handleFindSchemes}>{t('form.find')}</button>
             </div>
         </div>
-    )
-}
+    );
+};
 
 export default Form;
