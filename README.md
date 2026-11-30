@@ -9,6 +9,13 @@ https://github.com/user-attachments/assets/3f871a0d-c2e8-4c8a-8c6b-6836611a5958
 
 
 
+# Live Demo
+**https://yojana-frontend-8x1h.onrender.com**
+
+The backend runs on Render's free plan, so the first load after a period of inactivity can take 30-60 seconds while it wakes up.
+
+Hosting: GitHub (source), Render (React frontend + Node/Express backend), TiDB Cloud (MySQL-compatible database).
+
 # Tech Stack
 
 Frontend: Reactjs
